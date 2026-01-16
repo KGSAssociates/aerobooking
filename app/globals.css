@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --primary: #1a1a2e;
+  --secondary: #16213e;
+  --accent: #d4af37;
+  --muted: #6b7280;
+  --luxury-gold: #d4af37;
+  --luxury-dark: #1a1a2e;
+  --luxury-light: #f8f9fa;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-luxury-gold: var(--luxury-gold);
+  --color-luxury-dark: var(--luxury-dark);
+  --color-luxury-light: var(--luxury-light);
+  --font-sans: 'Inter', var(--font-geist-sans);
+  --font-serif: 'Playfair Display', serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Premium utility classes for AeroBooking theme */
+.text-primary { color: var(--primary); }
+.bg-primary { background-color: var(--primary); }
+.border-primary { border-color: var(--primary); }
+.hover\:bg-primary\/90:hover { background-color: rgb(26 26 46 / 0.9); }
+
+.text-secondary { color: var(--secondary); }
+.bg-secondary { background-color: var(--secondary); }
+
+.text-accent { color: var(--accent); }
+.bg-accent { background-color: var(--accent); }
+
+.text-luxury-gold { color: var(--luxury-gold); }
+.bg-luxury-gold { background-color: var(--luxury-gold); }
+.border-luxury-gold { border-color: var(--luxury-gold); }
+
+.text-luxury-dark { color: var(--luxury-dark); }
+.bg-luxury-dark { background-color: var(--luxury-dark); }
+
+.font-serif { font-family: 'Playfair Display', serif; }
+.font-sans { font-family: 'Inter', sans-serif; }
+
+/* Premium gradients */
+.bg-gradient-luxury {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f1419 100%);
+}
+
+.bg-gradient-gold {
+  background: linear-gradient(135deg, #d4af37 0%, #f4e4bc 50%, #d4af37 100%);
+}
+
+/* Premium shadows */
+.shadow-luxury {
+  box-shadow: 0 25px 50px -12px rgba(26, 26, 46, 0.25), 0 10px 20px -5px rgba(26, 26, 46, 0.1);
+}
+
+.shadow-luxury-lg {
+  box-shadow: 0 35px 60px -12px rgba(26, 26, 46, 0.35), 0 15px 30px -5px rgba(26, 26, 46, 0.15);
+}
+
+/* Elegant animations */
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { 
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Premium button styles */
+.btn-luxury {
+  background: linear-gradient(135deg, #d4af37 0%, #f4e4bc 50%, #d4af37 100%);
+  color: #1a1a2e;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-luxury:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+}
+
+.btn-luxury::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn-luxury:hover::before {
+  left: 100%;
+}
+
+/* Elegant text styles */
+.text-elegant {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* Premium glass effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
