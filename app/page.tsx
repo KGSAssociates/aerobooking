@@ -23,26 +23,26 @@ export default function Home() {
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center text-white mb-16 animate-fade-in">
-            {/* <div className="mb-6">
-              <span className="inline-block px-4 py-2 bg-white/30 border border-white/50 rounded-full text-white text-sm font-medium tracking-wide uppercase mb-8 backdrop-blur-sm">
-                Premium Travel Experience
-              </span>
-            </div> */}
-          <h1 className="text-xl md:text-7xl lg:text-6xl font-serif font-bold mb-8 leading-tight text-white whitespace-nowrap">
-  Elevate Your <span className="text-yellow-400">Journey</span>
-</h1>
+          <div className="text-center text-white mb-8 animate-fade-in">
+            <div className="mb-6">
+              {/* <span className="inline-block px-6 py-3 bg-white/20 border border-yellow-400/50 rounded-full text-yellow-400 text-sm font-bold tracking-widest uppercase mb-8 backdrop-blur-sm">
+                ✈️ Premium Travel Experience
+              </span> */}
+            </div>
+            <h1 className="text-3xl md:text-6xl lg:text-7xl font-serif font-bold mb-6 leading-tight text-white">
+              Elevate Your <span className="bg-gradient-to-r from-yellow-400 to-yellow-500 bg-clip-text text-transparent">Journey</span>
+            </h1>
 
-            <p className="text-xl md:text-2xl mb-12 max-w-4xl mx-auto font-light text-gray-100 leading-relaxed">
+            <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto font-light text-gray-200 leading-relaxed">
               Experience unparalleled luxury in flight booking. From exclusive first-class seats to premium destinations worldwide, 
               your extraordinary journey begins here.
             </p>
           </div>
           
           {/* Premium Flight Search Component */}
-<div className="animate-slide-up max-h-[600px] overflow-hidden -mt-8">
-  <FlightSearch />
-</div>
+          <div className="animate-slide-up">
+            <FlightSearch />
+          </div>
 
 
         </div>

@@ -45,215 +45,238 @@ export default function FlightSearch({ onSearch }: FlightSearchProps) {
   const totalPassengers = passengers.adults + passengers.children + passengers.infants;
 
   return (
-    <div className="bg-white/95 backdrop-blur-md rounded-3xl p-8 max-w-6xl mx-auto shadow-xl border border-white/20">
-      <div className="text-center mb-8">
-        <h2 className="text-2xl md:text-3xl font-serif font-bold text-gray-900 mb-2">
-          Premium Flight Search
-        </h2>
-        <div className="w-16 h-0.5 bg-yellow-600 mx-auto"></div>
-      </div>
-      
-      {/* Trip Type Selection */}
-      <div className="flex flex-wrap justify-center gap-6 mb-8">
-        {[
-          { value: 'roundtrip', label: 'Round Trip' },
-          { value: 'oneway', label: 'One Way' },
-          { value: 'multicity', label: 'Multi City' }
-        ].map((option) => (
-          <label key={option.value} className="flex items-center group cursor-pointer">
-            <input
-              type="radio"
-              name="tripType"
-              value={option.value}
-              checked={tripType === option.value}
-              onChange={(e) => setTripType(e.target.value)}
-              className="sr-only"
-            />
-            <div className={`relative flex items-center px-6 py-3 rounded-full border-2 transition-all duration-300 ${
-              tripType === option.value
-                ? 'border-yellow-500 bg-yellow-500 text-gray-900 shadow-lg'
-                : 'border-gray-300 text-gray-700 hover:border-yellow-500/50 hover:bg-yellow-500/5'
-            }`}>
-              <span className="font-medium">{option.label}</span>
+    <div className="relative">
+      {/* Main Container */}
+      <div className="relative bg-white rounded-[2rem] shadow-2xl shadow-black/20 overflow-hidden max-w-6xl mx-auto">
+        {/* Premium Header */}
+        <div className="relative bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-8 py-8">
+          {/* Decorative elements */}
+          <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/5 via-transparent to-yellow-400/5"></div>
+          <div className="absolute top-0 left-1/4 w-1 h-full bg-gradient-to-b from-yellow-400/30 to-transparent"></div>
+          <div className="absolute top-0 right-1/4 w-1 h-full bg-gradient-to-b from-yellow-400/30 to-transparent"></div>
+          
+          <div className="relative text-center">
+            <div className="inline-flex items-center gap-3 mb-4">
+              <div className="w-8 h-px bg-yellow-400"></div>
+              <span className="text-yellow-400 text-sm font-bold tracking-[0.2em] uppercase">Premium Travel</span>
+              <div className="w-8 h-px bg-yellow-400"></div>
             </div>
-          </label>
-        ))}
-      </div>
-
-      {/* Search Form */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        {/* Departure City */}
-        <div className="relative group">
-          <label className="block text-sm font-medium text-gray-700 mb-2 transition-colors group-focus-within:text-yellow-600">
-            Departing From
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Enter departure city"
-              value={departureCity}
-              onChange={(e) => setDepartureCity(e.target.value)}
-              className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-300 bg-white/80 backdrop-blur-sm text-gray-900 placeholder:text-gray-500"
-            />
-            <div className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
+            <h2 className="text-4xl font-bold text-white mb-2">Flight Search</h2>
+            <p className="text-gray-300 text-sm">Discover your next extraordinary journey</p>
           </div>
         </div>
 
-        <div className="relative group">
-          <label className="block text-sm font-medium text-gray-700 mb-2 transition-colors group-focus-within:text-yellow-600">
-            Destination
-          </label>
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Enter destination city"
-              value={arrivalCity}
-              onChange={(e) => setArrivalCity(e.target.value)}
-              className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-300 bg-white/80 backdrop-blur-sm text-gray-900 placeholder:text-gray-500"
-            />
-            <div className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-400">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
+        {/* Form Content */}
+        <div className="p-8 space-y-8">
+          {/* Trip Type Selection */}
+          <div className="flex justify-center">
+            <div className="inline-flex bg-gray-100 rounded-2xl p-2">
+              {[
+                { value: 'roundtrip', label: 'Round Trip', icon: '⇄' },
+                { value: 'oneway', label: 'One Way', icon: '→' },
+                { value: 'multicity', label: 'Multi City', icon: '✈' }
+              ].map((option) => (
+                <label key={option.value} className="relative cursor-pointer">
+                  <input
+                    type="radio"
+                    name="tripType"
+                    value={option.value}
+                    checked={tripType === option.value}
+                    onChange={(e) => setTripType(e.target.value)}
+                    className="sr-only"
+                  />
+                  <div className={`flex items-center gap-3 px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
+                    tripType === option.value
+                      ? 'bg-white shadow-lg text-slate-800 transform scale-105'
+                      : 'text-gray-600 hover:text-slate-800'
+                  }`}>
+                    <span className="text-lg">{option.icon}</span>
+                    <span>{option.label}</span>
+                  </div>
+                </label>
+              ))}
             </div>
           </div>
-        </div>
 
-        {/* Departure Date */}
-        <div className="relative group">
-          <label className="block text-sm font-medium text-gray-700 mb-2 transition-colors group-focus-within:text-yellow-600">
-            Departure
-          </label>
-          <input
-            type="date"
-            value={departureDate}
-            onChange={(e) => setDepartureDate(e.target.value)}
-            min={new Date().toISOString().split('T')[0]}
-            className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-300 bg-white/80 backdrop-blur-sm text-gray-900"
-          />
-        </div>
-
-        {/* Return Date */}
-        {tripType === 'roundtrip' && (
-          <div className="relative group">
-            <label className="block text-sm font-medium text-gray-700 mb-2 transition-colors group-focus-within:text-yellow-600">
-              Return
-            </label>
-            <input
-              type="date"
-              value={returnDate}
-              onChange={(e) => setReturnDate(e.target.value)}
-              min={departureDate || new Date().toISOString().split('T')[0]}
-              className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 transition-all duration-300 bg-white/80 backdrop-blur-sm text-gray-900"
-            />
-          </div>
-        )}
-
-        {/* Passengers & Class */}
-      <div className="lg:col-span-4 flex justify-center">
-          <div className="grid grid-cols-2 gap-4 max-w-md w-full">
-
-          {/* Passengers */}
-          <div className="relative">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Travelers
-            </label>
-            <button
-              type="button"
-              onClick={() => setShowPassengers(!showPassengers)}
-              className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl text-left focus:outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 bg-white/80 backdrop-blur-sm transition-all duration-300 hover:border-gray-300 text-gray-900"
-            >
-              <div className="flex justify-between items-center">
-                <span className="text-gray-900">{totalPassengers} {totalPassengers === 1 ? 'Guest' : 'Guests'}</span>
-                <svg className={`w-4 h-4 transition-transform text-gray-600 ${showPassengers ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </div>
-            </button>
-
-            {/* Passengers Dropdown */}
-            {showPassengers && (
-              <div className="absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-md border-2 border-gray-200 rounded-xl shadow-luxury z-20 p-6">
-                <div className="space-y-6">
-                  {[
-                    { key: 'adults', label: 'Adults', min: 1 },
-                    { key: 'children', label: 'Children (2-11)', min: 0 },
-                    { key: 'infants', label: 'Infants (0-2)', min: 0 }
-                  ].map(({ key, label, min }) => (
-                    <div key={key} className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-gray-700">{label}</span>
-                      <div className="flex items-center space-x-3">
-                        <button
-                          type="button"
-                          onClick={() => setPassengers(p => ({ ...p, [key]: Math.max(min, p[key as keyof typeof p] - 1) }))}
-                          className="w-10 h-10 rounded-full border-2 border-yellow-500/30 flex items-center justify-center hover:border-yellow-500 hover:bg-yellow-500/10 transition-all duration-200"
-                        >
-                          <svg className="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
-                          </svg>
-                        </button>
-                        <span className="w-8 text-center font-semibold text-gray-900">{passengers[key as keyof typeof passengers]}</span>
-                        <button
-                          type="button"
-                          onClick={() => setPassengers(p => ({ ...p, [key]: p[key as keyof typeof p] + 1 }))}
-                          className="w-10 h-10 rounded-full border-2 border-yellow-500/30 flex items-center justify-center hover:border-yellow-500 hover:bg-yellow-500/10 transition-all duration-200"
-                        >
-                          <svg className="w-4 h-4 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+          {/* Search Fields Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            {/* From */}
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide">
+                From
+              </label>
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="Departure city"
+                  value={departureCity}
+                  onChange={(e) => setDepartureCity(e.target.value)}
+                  className="w-full h-14 px-4 bg-white border-2 border-gray-200 rounded-xl focus:border-yellow-400 focus:ring-0 outline-none transition-colors text-gray-800 placeholder:text-gray-400 font-medium"
+                />
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-yellow-400 transition-colors">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setShowPassengers(false)}
-                  className="w-full bg-yellow-500 hover:bg-yellow-400 text-gray-900 py-3 px-6 rounded-xl font-semibold mt-6 transition-all duration-300"
-                >
-                  Confirm
-                </button>
               </div>
+            </div>
+
+            {/* To */}
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide">
+                To
+              </label>
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="Destination city"
+                  value={arrivalCity}
+                  onChange={(e) => setArrivalCity(e.target.value)}
+                  className="w-full h-14 px-4 bg-white border-2 border-gray-200 rounded-xl focus:border-yellow-400 focus:ring-0 outline-none transition-colors text-gray-800 placeholder:text-gray-400 font-medium"
+                />
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-yellow-400 transition-colors">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            {/* Departure Date */}
+            <div className="group">
+              <label className="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide">
+                Departure
+              </label>
+              <input
+                type="date"
+                value={departureDate}
+                onChange={(e) => setDepartureDate(e.target.value)}
+                min={new Date().toISOString().split('T')[0]}
+                className="w-full h-14 px-4 bg-white border-2 border-gray-200 rounded-xl focus:border-yellow-400 focus:ring-0 outline-none transition-colors text-gray-800 font-medium"
+              />
+            </div>
+
+            {/* Return Date */}
+            {tripType === 'roundtrip' ? (
+              <div className="group">
+                <label className="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide">
+                  Return
+                </label>
+                <input
+                  type="date"
+                  value={returnDate}
+                  onChange={(e) => setReturnDate(e.target.value)}
+                  min={departureDate || new Date().toISOString().split('T')[0]}
+                  className="w-full h-14 px-4 bg-white border-2 border-gray-200 rounded-xl focus:border-yellow-400 focus:ring-0 outline-none transition-colors text-gray-800 font-medium"
+                />
+              </div>
+            ) : (
+              <div></div>
             )}
           </div>
 
-          {/* Travel Class */}
-          <div className="relative">
-            <label className="block text-sm font-medium text-gray-700 mb-2">
-              Class
-            </label>
-            <select
-              value={travelClass}
-              onChange={(e) => setTravelClass(e.target.value)}
-              className="w-full px-4 py-4 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-yellow-500 focus:ring-2 focus:ring-yellow-500/20 bg-white/80 backdrop-blur-sm transition-all duration-300 appearance-none text-gray-900"
+          {/* Passengers and Class Row */}
+          <div className="flex flex-col lg:flex-row gap-6">
+            {/* Passengers */}
+            <div className="flex-1">
+              <label className="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide">
+                Passengers
+              </label>
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={() => setShowPassengers(!showPassengers)}
+                  className="w-full h-14 px-4 bg-white border-2 border-gray-200 rounded-xl focus:border-yellow-400 focus:ring-0 outline-none transition-colors text-gray-800 font-medium flex items-center justify-between hover:border-gray-300"
+                >
+                  <span>{totalPassengers} {totalPassengers === 1 ? 'Passenger' : 'Passengers'}</span>
+                  <svg className={`w-5 h-5 transition-transform ${showPassengers ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                {/* Passenger Dropdown */}
+                {showPassengers && (
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-xl border-2 border-gray-100 z-30 p-6 animate-in slide-in-from-top-2 duration-200">
+                    <div className="space-y-4">
+                      {[
+                        { key: 'adults', label: 'Adults', sublabel: '12+ years', min: 1 },
+                        { key: 'children', label: 'Children', sublabel: '2-11 years', min: 0 },
+                        { key: 'infants', label: 'Infants', sublabel: '0-2 years', min: 0 }
+                      ].map(({ key, label, sublabel, min }) => (
+                        <div key={key} className="flex items-center justify-between">
+                          <div>
+                            <div className="font-medium text-gray-800">{label}</div>
+                            <div className="text-sm text-gray-500">{sublabel}</div>
+                          </div>
+                          <div className="flex items-center gap-4">
+                            <button
+                              type="button"
+                              onClick={() => setPassengers(p => ({ ...p, [key]: Math.max(min, p[key as keyof typeof p] - 1) }))}
+                              className="w-10 h-10 rounded-full bg-gray-100 hover:bg-yellow-400 transition-colors flex items-center justify-center text-gray-600 hover:text-white"
+                            >
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 12H4" />
+                              </svg>
+                            </button>
+                            <span className="w-8 text-center font-bold text-gray-800">{passengers[key as keyof typeof passengers]}</span>
+                            <button
+                              type="button"
+                              onClick={() => setPassengers(p => ({ ...p, [key]: p[key as keyof typeof p] + 1 }))}
+                              className="w-10 h-10 rounded-full bg-gray-100 hover:bg-yellow-400 transition-colors flex items-center justify-center text-gray-600 hover:text-white"
+                            >
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowPassengers(false)}
+                      className="w-full mt-6 bg-slate-800 hover:bg-yellow-400 text-white font-bold py-3 rounded-xl transition-colors"
+                    >
+                      Done
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Class */}
+            <div className="flex-1">
+              <label className="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide">
+                Class
+              </label>
+              <select
+                value={travelClass}
+                onChange={(e) => setTravelClass(e.target.value)}
+                className="w-full h-14 px-4 bg-white border-2 border-gray-200 rounded-xl focus:border-yellow-400 focus:ring-0 outline-none transition-colors text-gray-800 font-medium appearance-none"
+              >
+                <option value="first">✈️ First Class</option>
+                <option value="business">💼 Business Class</option>
+                <option value="premium">🎯 Premium Economy</option>
+                <option value="economy">🎫 Economy Class</option>
+              </select>
+            </div>
+          </div>
+
+          {/* Search Button */}
+          <div className="pt-4">
+            <button
+              onClick={handleSearch}
+              className="w-full bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-white font-bold py-5 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-xl shadow-yellow-400/25 text-lg tracking-wide"
             >
-              <option value="first">First Class</option>
-              <option value="business">Business</option>
-              <option value="premium">Premium Economy</option>
-              <option value="economy">Economy</option>
-            </select>
+              🔍 SEARCH FLIGHTS
+            </button>
+            <p className="text-center text-gray-500 text-sm mt-3">
+              ✨ Best prices guaranteed • 🛡️ Flexible booking • 24/7 Support
+            </p>
           </div>
         </div>
-           </div>
-      </div>
-
-      {/* Search Button */}
-      <div className="text-center">
-        <button
-          onClick={handleSearch}
-          className="bg-yellow-500 hover:bg-yellow-400 text-gray-900 px-12 py-4 rounded-2xl text-lg font-semibold tracking-wide inline-flex items-center gap-3 group transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
-        >
-          <span>Search Flights</span>
-          <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </button>
       </div>
     </div>
   );
