@@ -26,7 +26,7 @@ export default function Login() {
         <div className="max-w-md w-full space-y-8">
           {/* Logo and Header */}
           <div className="text-center">
-            {/* Premium Text Logo */}
+            {/* Text Logo */}
             <div className="flex items-center justify-center space-x-3 mb-6">
               <div className="relative">
                 <div className="relative">
@@ -48,7 +48,7 @@ export default function Login() {
                   AeroBooking
                 </span>
                 <span className="text-yellow-600 font-light uppercase tracking-[0.2em] text-xs">
-                  Premium Travel
+                  Connecting You to the World
                 </span>
               </div>
             </div>

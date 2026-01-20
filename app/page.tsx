@@ -6,7 +6,7 @@ const config = getConfig();
 export default function Home() {
   return (
     <div className="min-h-screen">
-      {/* Hero Section - Premium Design */}
+      {/* Hero Section - Elegant Design */}
       <section 
         className="relative min-h-[8vh] flex items-center justify-center bg-cover bg-center bg-no-repeat py-4"
         style={{ 
@@ -26,7 +26,7 @@ export default function Home() {
           <div className="text-center text-white mb-8 animate-fade-in">
             <div className="mb-6">
               {/* <span className="inline-block px-6 py-3 bg-white/20 border border-yellow-400/50 rounded-full text-yellow-400 text-sm font-bold tracking-widest uppercase mb-8 backdrop-blur-sm">
-                ✈️ Premium Travel Experience
+                ✈️ Luxury Travel Experience
               </span> */}
             </div>
             <h1 className="text-3xl md:text-6xl lg:text-7xl font-serif font-bold mb-6 leading-tight text-white">
@@ -34,12 +34,11 @@ export default function Home() {
             </h1>
 
             <p className="text-lg md:text-xl mb-8 max-w-3xl mx-auto font-light text-gray-200 leading-relaxed">
-              Experience unparalleled luxury in flight booking. From exclusive first-class seats to premium destinations worldwide, 
-              your extraordinary journey begins here.
+              Book your flight easily and comfortably. From great seats to destinations around the world, your journey starts here.
             </p>
           </div>
           
-          {/* Premium Flight Search Component */}
+          {/* Flight Search Component */}
           <div className="animate-slide-up">
             <FlightSearch />
           </div>
@@ -55,7 +54,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Premium Services Section */}
+      {/* Services Section */}
       <section className="py-24 bg-luxury-light">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">
@@ -77,7 +76,7 @@ export default function Home() {
                   </svg>
                 ),
                 title: "First Class Excellence",
-                description: "Access to premium first-class and business class seats with priority booking and exclusive airline partnerships."
+                description: "Access to first-class and business class seats with priority booking and exclusive airline partnerships."
               },
               {
                 icon: (
@@ -116,12 +115,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Premium Flight Offers */}
+      {/* Flight Offers */}
       <section className="py-24 bg-gray-900 text-white">
         <div className="container mx-auto px-4">
           <div className="text-center mb-20">
             <h2 className="text-4xl md:text-5xl font-serif font-bold mb-6">
-              Curated Premium Routes
+              Curated Routes
             </h2>
             <div className="w-24 h-1 bg-yellow-400 mx-auto mb-6"></div>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto font-light">
@@ -132,10 +131,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               { from: "New York", to: "London", price: "2,850", originalPrice: "3,200", discount: "First Class", class: "Business" },
-              { from: "Dubai", to: "Tokyo", price: "1,950", originalPrice: "2,400", discount: "Premium", class: "First" },
+              { from: "Dubai", to: "Tokyo", price: "1,950", originalPrice: "2,400", discount: "Exclusive", class: "First" },
               { from: "Paris", to: "Singapore", price: "3,200", originalPrice: "3,800", discount: "Luxury", class: "First" },
               { from: "Sydney", to: "Los Angeles", price: "2,100", originalPrice: "2,650", discount: "Business", class: "Business" },
-              { from: "London", to: "Dubai", price: "1,750", originalPrice: "2,200", discount: "Premium", class: "Business" },
+              { from: "London", to: "Dubai", price: "1,750", originalPrice: "2,200", discount: "Special", class: "Business" },
               { from: "Miami", to: "Rome", price: "2,950", originalPrice: "3,500", discount: "First Class", class: "First" },
             ].map((offer, index) => (
               <div key={index} className="group">
@@ -187,7 +186,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {[
               {
-                quote: "AeroBooking transformed my business travel. The attention to detail and premium service is unmatched.",
+                quote: "AeroBooking transformed my business travel. The attention to detail and exceptional service is unmatched.",
                 author: "James Richardson",
                 title: "CEO, Global Ventures",
                 rating: 5

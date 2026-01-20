@@ -18,7 +18,7 @@ export default function About() {
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center">
             {/* <div className="inline-block px-6 py-2 bg-yellow-500/20 border border-yellow-500/30 rounded-full text-yellow-400 text-sm font-medium tracking-wide uppercase mb-6">
-              Premium Travel Experience
+              Luxury Travel Experience
             </div> */}
             <h1 className="text-5xl md:text-6xl font-serif font-bold mb-6 leading-tight">
               {config.content.aboutUs.title}
@@ -46,7 +46,7 @@ export default function About() {
               </p>
               <p className="text-gray-600 leading-relaxed">
                 At {config.setup.companyName}, we believe that luxury travel should be accessible to discerning travelers. 
-                We work with premium airlines worldwide, ensuring our customers experience the finest in aviation excellence.
+                We work with top airlines worldwide, ensuring our customers experience the finest in aviation excellence.
               </p>
             </div>
           </div>
@@ -64,7 +64,7 @@ export default function About() {
                 {config.content.aboutUs.vision}
               </p>
               <p className="text-gray-600 leading-relaxed">
-                We envision a world where premium flight booking is seamless, where luxury service 
+                We envision a world where luxury flight booking is seamless, where exceptional service 
                 is standard, and where every journey becomes an extraordinary experience.
               </p>
             </div>
@@ -154,7 +154,7 @@ export default function About() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
               <div className="text-4xl font-bold mb-2">500+</div>
-              <div className="text-gray-700 font-medium">Premium Airlines</div>
+              <div className="text-gray-700 font-medium">Top Airlines</div>
             </div>
             <div>
               <div className="text-4xl font-bold mb-2">1M+</div>

@@ -1,7 +1,7 @@
 {
-  "name": "AeroBooking - Premium Travel",
+  "name": "AeroBooking - Connecting You to the World",
   "short_name": "AeroBooking",
-  "description": "Your premium flight booking partner for luxury travel experiences",
+  "description": "Connecting You to the World - Your flight booking partner for luxury travel experiences",
   "start_url": "/",
   "display": "standalone",
   "theme_color": "#1a1a2e",

@@ -20,9 +20,9 @@ export default function Logo({ className = '', showText = true, size = 'md' }: L
 
   return (
     <div className={`flex items-center space-x-3 ${className}`}>
-      {/* Premium Icon/Symbol */}
+      {/* Icon/Symbol */}
       <div className="relative">
-        {/* Main airplane symbol with premium styling */}
+        {/* Main airplane symbol with elegant styling */}
         <div className="relative">
           <svg 
             className={`${size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-12 h-12' : size === 'xl' ? 'w-16 h-16' : 'w-10 h-10'} text-yellow-500 drop-shadow-lg`}
@@ -32,7 +32,7 @@ export default function Logo({ className = '', showText = true, size = 'md' }: L
             <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
           </svg>
           
-          {/* Premium glow effect */}
+          {/* Elegant glow effect */}
           <div className="absolute inset-0 -z-10">
             <svg 
               className={`${size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-12 h-12' : size === 'xl' ? 'w-16 h-16' : 'w-10 h-10'} text-yellow-400 opacity-30 blur-sm`}
@@ -50,14 +50,14 @@ export default function Logo({ className = '', showText = true, size = 'md' }: L
         </div>
       </div>
 
-      {/* Premium Text Logo */}
+      {/* Text Logo */}
       {showText && (
         <div className="flex flex-col">
           <span className={`font-serif font-bold text-gray-900 ${sizeClasses[size]} leading-tight tracking-wide`}>
             {config.setup.companyName}
           </span>
           <span className={`text-yellow-600 font-light uppercase tracking-[0.2em] ${size === 'sm' ? 'text-[10px]' : size === 'lg' ? 'text-xs' : size === 'xl' ? 'text-sm' : 'text-[11px]'}`}>
-            Premium Travel
+            Connecting You to the World
           </span>
         </div>
       )}
@@ -87,7 +87,7 @@ export function LogoMinimal({ className = '', size = 'md' }: Omit<LogoProps, 'sh
   );
 }
 
-// Premium SVG Logo Version
+// SVG Logo Version
 export function LogoSVG({ className = '', size = 'md' }: Omit<LogoProps, 'showText'>) {
   const width = size === 'sm' ? 120 : size === 'lg' ? 180 : size === 'xl' ? 220 : 150;
   const height = size === 'sm' ? 40 : size === 'lg' ? 60 : size === 'xl' ? 80 : 50;
@@ -143,7 +143,7 @@ export function LogoSVG({ className = '', size = 'md' }: Omit<LogoProps, 'showTe
         fill="#d97706"
         letterSpacing="2"
       >
-        PREMIUM TRAVEL
+        CONNECTING YOU TO THE WORLD
       </text>
     </svg>
   );

@@ -9,7 +9,7 @@ const config = getConfig();
 export default function Footer() {
   return (
     <footer className="bg-gray-900 relative overflow-hidden">
-      {/* Premium background pattern */}
+      {/* Background pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0" style={{
           backgroundImage: `radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.3) 0%, transparent 50%),
@@ -22,7 +22,7 @@ export default function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-2">
             <div className="flex items-center mb-6">
-              {/* Always show premium text logo for better visibility */}
+              {/* Always show text logo for better visibility */}
               <div className="text-white">
                 <div className="flex items-center space-x-3">
                   <div className="relative">
@@ -45,7 +45,7 @@ export default function Footer() {
                       {config.setup.companyName}
                     </span>
                     <span className="text-yellow-400 font-light uppercase tracking-[0.2em] text-xs">
-                      Premium Travel
+                      Connecting You to the World
                     </span>
                   </div>
                 </div>
@@ -61,7 +61,7 @@ export default function Footer() {
 
           {/* Our Services */}
           <div>
-            <h6 className="font-serif font-semibold text-xl mb-6 text-white">Premium Services</h6>
+            <h6 className="font-serif font-semibold text-xl mb-6 text-white">Our Services</h6>
             <ul className="space-y-4">
               <li>
                 <Link href="/" className="text-gray-300 hover:text-yellow-400 transition-all duration-300 flex items-center group">

@@ -23,7 +23,7 @@ export default function Contact() {
               Contact Us
             </h1>
             <p className="text-xl md:text-2xl text-gray-200 max-w-4xl mx-auto font-light leading-relaxed">
-              Connect with our premium travel concierge team for personalized assistance with your luxury flight booking needs.
+              Connect with our travel concierge team for personalized assistance with your luxury flight booking needs.
             </p>
           </div>
         </div>

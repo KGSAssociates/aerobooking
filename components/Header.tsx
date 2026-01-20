@@ -19,7 +19,7 @@ export default function Header() {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link href="/" className="flex items-center group">
-              {/* Always show premium text logo for better visibility */}
+              {/* Always show text logo for better visibility */}
               <div className="flex items-center space-x-3">
                 <div className="relative">
                   <div className="relative">
@@ -41,7 +41,7 @@ export default function Header() {
                     {config.setup.companyName}
                   </span>
                   <span className="text-yellow-600 font-light uppercase tracking-[0.2em] text-xs group-hover:text-yellow-500 transition-colors duration-300">
-                    Premium Travel
+                    Connecting You to the World
                   </span>
                 </div>
               </div>

@@ -20,7 +20,7 @@ export default function FlightSearch({ onSearch }: FlightSearchProps) {
     children: 0,
     infants: 0
   });
-  const [travelClass, setTravelClass] = useState('business');
+  const [travelClass, setTravelClass] = useState('economy');
   const [showPassengers, setShowPassengers] = useState(false);
 
   const handleSearch = () => {
@@ -48,7 +48,7 @@ export default function FlightSearch({ onSearch }: FlightSearchProps) {
     <div className="relative">
       {/* Main Container */}
       <div className="relative bg-white rounded-[2rem] shadow-2xl shadow-black/20 overflow-hidden max-w-6xl mx-auto">
-        {/* Premium Header */}
+        {/* Header */}
         <div className="relative bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-8 py-8">
           {/* Decorative elements */}
           <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/5 via-transparent to-yellow-400/5"></div>
@@ -58,7 +58,7 @@ export default function FlightSearch({ onSearch }: FlightSearchProps) {
           <div className="relative text-center">
             <div className="inline-flex items-center gap-3 mb-4">
               <div className="w-8 h-px bg-yellow-400"></div>
-              <span className="text-yellow-400 text-sm font-bold tracking-[0.2em] uppercase">Premium Travel</span>
+              <span className="text-yellow-400 text-sm font-bold tracking-[0.2em] uppercase">Connecting You to the World</span>
               <div className="w-8 h-px bg-yellow-400"></div>
             </div>
             <h2 className="text-4xl font-bold text-white mb-2">Flight Search</h2>
@@ -251,16 +251,23 @@ export default function FlightSearch({ onSearch }: FlightSearchProps) {
               <label className="block text-sm font-semibold text-gray-700 mb-2 uppercase tracking-wide">
                 Class
               </label>
-              <select
-                value={travelClass}
-                onChange={(e) => setTravelClass(e.target.value)}
-                className="w-full h-14 px-4 bg-white border-2 border-gray-200 rounded-xl focus:border-yellow-400 focus:ring-0 outline-none transition-colors text-gray-800 font-medium appearance-none"
-              >
-                <option value="first">✈️ First Class</option>
-                <option value="business">💼 Business Class</option>
-                <option value="premium">🎯 Premium Economy</option>
-                <option value="economy">🎫 Economy Class</option>
-              </select>
+              <div className="relative">
+                <select
+                  value={travelClass}
+                  onChange={(e) => setTravelClass(e.target.value)}
+                  className="w-full h-14 px-4 pr-12 bg-white border-2 border-gray-200 rounded-xl focus:border-yellow-400 focus:ring-0 outline-none transition-colors text-gray-800 font-medium appearance-none cursor-pointer"
+                >
+                  <option value="economy">🎫 Economy</option>
+                  <option value="premium">🎯 Premium Economy</option>
+                  <option value="business">💼 Business class</option>
+                  <option value="first">✈️ First class</option>
+                </select>
+                <div className="absolute inset-y-0 right-0 flex items-center pr-4 pointer-events-none">
+                  <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
             </div>
           </div>
 

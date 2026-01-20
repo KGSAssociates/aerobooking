@@ -15,24 +15,24 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AeroBooking - Premium Flight Booking",
-  description: "Experience luxury travel with AeroBooking. Book premium flights worldwide with competitive prices and exceptional service.",
-  keywords: "flight booking, premium flights, luxury travel, airline tickets, AeroBooking",
+  title: "AeroBooking - Connecting You to the World",
+  description: "Experience luxury travel with AeroBooking. Book flights worldwide with competitive prices and exceptional service.",
+  keywords: "flight booking, flights, luxury travel, airline tickets, AeroBooking",
   authors: [{ name: "AeroBooking" }],
   creator: "AeroBooking",
   publisher: "AeroBooking",
   robots: "index, follow",
   openGraph: {
-    title: "AeroBooking - Premium Flight Booking",
-    description: "Experience luxury travel with AeroBooking. Book premium flights worldwide with competitive prices and exceptional service.",
+    title: "AeroBooking - Connecting You to the World",
+    description: "Experience luxury travel with AeroBooking. Book flights worldwide with competitive prices and exceptional service.",
     url: "https://aerobooking.org",
     siteName: "AeroBooking",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AeroBooking - Premium Flight Booking",
-    description: "Experience luxury travel with AeroBooking. Book premium flights worldwide with competitive prices and exceptional service.",
+    title: "AeroBooking - Connecting You to the World",
+    description: "Experience luxury travel with AeroBooking. Book flights worldwide with competitive prices and exceptional service.",
     creator: "@aerobooking",
   },
   viewport: "width=device-width, initial-scale=1",

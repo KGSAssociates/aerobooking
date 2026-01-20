@@ -43,7 +43,7 @@ body {
   line-height: 1.6;
 }
 
-/* Premium utility classes for AeroBooking theme */
+/* Utility classes for AeroBooking theme */
 .text-primary { color: var(--primary); }
 .bg-primary { background-color: var(--primary); }
 .border-primary { border-color: var(--primary); }
@@ -65,7 +65,7 @@ body {
 .font-serif { font-family: 'Playfair Display', serif; }
 .font-sans { font-family: 'Inter', sans-serif; }
 
-/* Premium gradients */
+/* Gradients */
 .bg-gradient-luxury {
   background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f1419 100%);
 }
@@ -74,7 +74,7 @@ body {
   background: linear-gradient(135deg, #d4af37 0%, #f4e4bc 50%, #d4af37 100%);
 }
 
-/* Premium shadows */
+/* Shadows */
 .shadow-luxury {
   box-shadow: 0 25px 50px -12px rgba(26, 26, 46, 0.25), 0 10px 20px -5px rgba(26, 26, 46, 0.1);
 }
@@ -108,7 +108,7 @@ body {
   }
 }
 
-/* Premium button styles */
+/* Button styles */
 .btn-luxury {
   background: linear-gradient(135deg, #d4af37 0%, #f4e4bc 50%, #d4af37 100%);
   color: #1a1a2e;
@@ -147,7 +147,7 @@ body {
   line-height: 1.2;
 }
 
-/* Premium glass effect */
+/* Glass effect */
 .glass-effect {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(20px);
