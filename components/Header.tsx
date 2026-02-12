@@ -58,13 +58,28 @@ export default function Header() {
                   : 'text-gray-700 hover:text-yellow-600'
               }`}
             >
-              <span className="relative z-10">Flights</span>
+              <span className="relative z-10">Home</span>
               <span className={`absolute inset-x-0 bottom-0 h-0.5 bg-yellow-500 transition-transform duration-300 ${
                 pathname === '/' 
                   ? 'scale-x-100' 
                   : 'transform scale-x-0 group-hover:scale-x-100'
               }`}></span>
             </Link>
+            {/* <Link
+              href="/hotels"
+              className={`transition-all duration-300 font-medium relative group ${
+                pathname === '/hotels' || pathname?.startsWith('/hotels/') 
+                  ? 'text-yellow-600' 
+                  : 'text-gray-700 hover:text-yellow-600'
+              }`}
+            >
+              <span className="relative z-10">Hotels</span>
+              <span className={`absolute inset-x-0 bottom-0 h-0.5 bg-yellow-500 transition-transform duration-300 ${
+                pathname === '/hotels' || pathname?.startsWith('/hotels/') 
+                  ? 'scale-x-100' 
+                  : 'transform scale-x-0 group-hover:scale-x-100'
+              }`}></span>
+            </Link> */}
             <Link
               href="/about"
               className={`transition-all duration-300 font-medium relative group ${
@@ -181,8 +196,19 @@ export default function Header() {
                 }`}
                 onClick={() => setIsMenuOpen(false)}
               >
-                Flights
+                Home
               </Link>
+              {/* <Link
+                href="/hotels"
+                className={`block px-4 py-3 rounded-xl transition-all duration-300 font-medium ${
+                  pathname === '/hotels' || pathname?.startsWith('/hotels/')
+                    ? 'text-yellow-600 bg-yellow-50' 
+                    : 'text-gray-700 hover:text-yellow-600 hover:bg-yellow-50'
+                }`}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                Hotels
+              </Link> */}
               <Link
                 href="/about"
                 className={`block px-4 py-3 rounded-xl transition-all duration-300 font-medium ${

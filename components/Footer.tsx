@@ -66,19 +66,25 @@ export default function Footer() {
               <li>
                 <Link href="/" className="text-gray-300 hover:text-yellow-400 transition-all duration-300 flex items-center group">
                   <span className="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-3 group-hover:bg-yellow-400"></span>
+                  Flight Booking
+                </Link>
+              </li>
+              <li>
+                <Link href="/hotel" className="text-gray-300 hover:text-yellow-400 transition-all duration-300 flex items-center group">
+                  <span className="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-3 group-hover:bg-yellow-400"></span>
+                  Hotel Reservations
+                </Link>
+              </li>
+              <li>
+                <Link href="/" className="text-gray-300 hover:text-yellow-400 transition-all duration-300 flex items-center group">
+                  <span className="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-3 group-hover:bg-yellow-400"></span>
                   First Class Booking
                 </Link>
               </li>
               <li>
-                <Link href="/flights/search" className="text-gray-300 hover:text-yellow-400 transition-all duration-300 flex items-center group">
+                <Link href="/" className="text-gray-300 hover:text-yellow-400 transition-all duration-300 flex items-center group">
                   <span className="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-3 group-hover:bg-yellow-400"></span>
-                  Flight Search
-                </Link>
-              </li>
-              <li>
-                <Link href="/packages" className="text-gray-300 hover:text-yellow-400 transition-all duration-300 flex items-center group">
-                  <span className="w-1.5 h-1.5 bg-yellow-500 rounded-full mr-3 group-hover:bg-yellow-400"></span>
-                  Luxury Packages
+                  Travel Packages
                 </Link>
               </li>
             </ul>

@@ -100,7 +100,7 @@ export const defaultConfig: WhiteLabelConfig = {
     },
     backgroundImages: {
       loginPage: '/airplane-6867678_1280.jpg',
-      homePage: '/airplane-6867678_1280.jpg',
+      homePage: '/flight.jpg',
     },
   },
   
@@ -113,9 +113,9 @@ export const defaultConfig: WhiteLabelConfig = {
     },
     aboutUs: {
       title: 'About AeroBooking',
-      description: 'AeroBooking is your trusted partner in flight booking, offering competitive prices and exceptional service for all your travel needs.',
-      mission: 'To make flight booking simple, affordable, and accessible to everyone.',
-      vision: 'To become the world\'s leading flight booking platform.',
+      description: 'AeroBooking is your trusted partner for flights and hotels, offering competitive prices and exceptional service for all your travel needs.',
+      mission: 'To make travel booking simple, affordable, and accessible to everyone.',
+      vision: 'To become the world\'s leading travel booking platform.',
     },
     policies: {
       terms: '/terms',
