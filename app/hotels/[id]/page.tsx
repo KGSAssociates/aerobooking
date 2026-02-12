@@ -227,7 +227,7 @@ export default function HotelDetailPage() {
                       </p>
                     </div>
                   )}
-                  {hotel.starRating && (
+                  {/* {hotel.starRating && (
                     <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-full shadow-xl border border-yellow-200/50">
                       {[...Array(hotel.starRating)].map((_, i) => (
                         <svg key={i} className="w-4 h-4 sm:w-5 sm:h-5 text-yellow-500 drop-shadow-lg" fill="currentColor" viewBox="0 0 20 20">
@@ -236,7 +236,7 @@ export default function HotelDetailPage() {
                       ))}
                       <span className="ml-1 sm:ml-2 text-xs sm:text-sm font-bold text-slate-700">{hotel.starRating} Star</span>
                     </div>
-                  )}
+                  )} */}
                 </div>
               )}
               
@@ -258,23 +258,227 @@ export default function HotelDetailPage() {
       </section>
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 py-6 sm:py-8 md:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
-          {/* Main Content */}
-          <div className="lg:col-span-2 space-y-6 sm:space-y-8">
-            {/* Description */}
-            <div className="bg-white rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 md:p-8">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 sm:mb-4">About This Property</h2>
-              <p className="text-gray-600 text-base sm:text-lg leading-relaxed mb-3 sm:mb-4">{hotel.shortDescription}</p>
-              <p className="text-gray-600 text-sm sm:text-base leading-relaxed">{hotel.detailedDescription}</p>
+        {/* About This Property - Full Width */}
+        <div className="bg-white rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-4 sm:p-6 md:p-8 mb-6 sm:mb-8 border border-gray-100">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-1 h-8 bg-gradient-to-b from-yellow-400 to-yellow-600 rounded-full"></div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">About This Property</h2>
+          </div>
+          <p className="text-gray-700 text-base sm:text-lg leading-relaxed mb-3 sm:mb-4 font-medium">{hotel.shortDescription}</p>
+          <p className="text-gray-600 text-sm sm:text-base leading-relaxed">{hotel.detailedDescription}</p>
+        </div>
+
+        {/* Book Your Stay - Full Width */}
+        <div className="relative bg-gradient-to-br from-yellow-50 via-white to-yellow-100 rounded-xl sm:rounded-2xl shadow-xl hover:shadow-2xl transition-shadow duration-300 p-4 sm:p-5 md:p-6 mb-6 sm:mb-8 border-2 border-yellow-200 overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-yellow-200/20 rounded-full blur-3xl"></div>
+          <div className="relative">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-1 h-8 bg-gradient-to-b from-yellow-400 to-yellow-600 rounded-full"></div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Book Your Stay</h2>
+            </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            {/* Check-in Date */}
+            <div>
+              <label className="block text-sm font-bold text-gray-800 mb-1.5">Check-in Date</label>
+              <input
+                type="date"
+                value={checkInDate}
+                onChange={(e) => setCheckInDate(e.target.value)}
+                min={getTodayDate()}
+                className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-900 font-medium"
+                placeholder="yyyy-mm-dd"
+              />
+              {!checkInDate && (
+                <p className="text-xs text-gray-600 mt-1">Select your arrival date</p>
+              )}
             </div>
 
+            {/* Check-out Date */}
+            <div>
+              <label className="block text-sm font-bold text-gray-800 mb-1.5">Check-out Date</label>
+              <input
+                type="date"
+                value={checkOutDate}
+                onChange={(e) => setCheckOutDate(e.target.value)}
+                min={checkInDate || getTomorrowDate()}
+                className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-900 font-medium"
+                placeholder="yyyy-mm-dd"
+              />
+              {!checkOutDate && (
+                <p className="text-xs text-gray-600 mt-1">Select your departure date</p>
+              )}
+            </div>
+
+            {/* Adults */}
+            <div>
+              <label className="block text-sm font-bold text-gray-800 mb-1.5">Adults</label>
+              <select
+                value={adults}
+                onChange={(e) => setAdults(parseInt(e.target.value))}
+                className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-900 font-medium"
+              >
+                {[1, 2, 3, 4, 5, 6].map(num => (
+                  <option key={num} value={num}>{num}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* Children */}
+            <div>
+              <label className="block text-sm font-bold text-gray-800 mb-1.5">Children</label>
+              <select
+                value={children}
+                onChange={(e) => setChildren(parseInt(e.target.value))}
+                className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-900 font-medium"
+              >
+                {[0, 1, 2, 3, 4].map(num => (
+                  <option key={num} value={num}>{num}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* Number of Rooms */}
+            <div>
+              <label className="block text-sm font-bold text-gray-800 mb-1.5">Number of Rooms</label>
+              <select
+                value={rooms}
+                onChange={(e) => setRooms(parseInt(e.target.value))}
+                className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-900 font-medium"
+              >
+                {[1, 2, 3, 4, 5].map(num => (
+                  <option key={num} value={num}>{num}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {/* Search Button */}
+          <div className="mt-4">
+            <button
+              onClick={() => {
+                if (checkInDate && checkOutDate && calculateNights() > 0) {
+                  // Scroll to Available Rooms section
+                  document.getElementById('available-rooms')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }}
+              disabled={!checkInDate || !checkOutDate || calculateNights() <= 0}
+              className="w-full sm:w-auto px-6 py-2.5 bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-gray-900 font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:from-yellow-400 disabled:hover:to-yellow-500"
+            >
+              Search Available Rooms
+            </button>
+          </div>
+
+          {/* Price Summary */}
+          {checkInDate && checkOutDate && calculateNights() > 0 && (
+            <div className="bg-white rounded-xl p-3 mt-3 border border-yellow-200">
+              <div className="flex justify-between text-sm text-gray-600 mb-1.5">
+                <span>{calculateNights()} {calculateNights() === 1 ? 'night' : 'nights'}</span>
+                <span>{rooms} {rooms === 1 ? 'room' : 'rooms'}</span>
+              </div>
+              <div className="flex justify-between text-sm text-gray-600 mb-2">
+                <span>Guests</span>
+                <span>{adults} adults, {children} children</span>
+              </div>
+            </div>
+          )}
+          </div>
+        </div>
+
+        {/* Available Rooms - Only show when booking details are entered */}
+        {checkInDate && checkOutDate && (
+          <div id="available-rooms" className="bg-white rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-4 sm:p-5 md:p-6 mb-6 sm:mb-8 border border-gray-100">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-1 h-8 bg-gradient-to-b from-yellow-400 to-yellow-600 rounded-full"></div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Available Rooms</h2>
+            </div>
+            <div className="space-y-2 sm:space-y-3">
+              {hotel.roomTypes && hotel.roomTypes.map((room) => (
+                <div 
+                  key={room.id} 
+                  className="relative border border-gray-200 rounded-xl p-3 sm:p-4 hover:border-yellow-400 hover:shadow-lg transition-all duration-300 bg-gradient-to-br from-white to-gray-50/50 group"
+                >
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-100/20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="relative">
+                  <div className="flex flex-col gap-3">
+                    <div className="flex-1">
+                      <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-1.5">{room.name}</h3>
+                      <div className="flex flex-wrap gap-2 sm:gap-3 text-xs sm:text-sm text-gray-600 mb-2">
+                        <span className="flex items-center gap-1">
+                          <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                          </svg>
+                          {room.roomSize || 'N/A'} sq ft
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                          </svg>
+                          {room.maxAdults || 0} Adults, {room.maxChildren || 0} Children
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                          </svg>
+                          {room.bedType}
+                        </span>
+                      </div>
+                      {room.amenities && room.amenities.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 sm:gap-2">
+                          {room.amenities.slice(0, 5).map((amenity, idx) => (
+                            <span key={idx} className="text-xs bg-yellow-50 text-yellow-800 px-2 sm:px-3 py-1 rounded-full font-medium border border-yellow-200">
+                              {amenity}
+                            </span>
+                          ))}
+                          {room.amenities.length > 5 && (
+                            <span className="text-xs text-yellow-600 font-medium">
+                              +{room.amenities.length - 5} more
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 pt-2.5 border-t border-gray-100">
+                      <div>
+                        <p className="text-2xl sm:text-3xl font-bold text-yellow-600">USD {room.basePrice}</p>
+                        <p className="text-xs sm:text-sm text-gray-500">per night</p>
+                      </div>
+                      <button
+                        onClick={() => handleBookNow(room)}
+                        className="w-full sm:w-auto bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-slate-900 px-4 sm:px-6 py-2.5 sm:py-2 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base touch-manipulation"
+                      >
+                        Book Now
+                      </button>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Two Column Layout for Facilities and Additional Info */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 lg:items-stretch">
+          {/* Facilities - Left Side (2/3 width) */}
+          <div className="lg:col-span-2">
             {/* Facilities */}
-            <div className="bg-white rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 md:p-8">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-6">Facilities & Amenities</h2>
+            <div className="bg-white rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-4 sm:p-6 md:p-8 h-full border border-gray-100">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-1 h-8 bg-gradient-to-b from-yellow-400 to-yellow-600 rounded-full"></div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Facilities & Amenities</h2>
+              </div>
               
               {hotel.facilities?.general && hotel.facilities.general.length > 0 && (
-                <div className="mb-4 sm:mb-6">
-                  <h3 className="text-lg sm:text-xl font-semibold text-gray-800 mb-2 sm:mb-3">General Facilities</h3>
+                <div className="mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-gray-100 last:border-0">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-6 h-6 bg-yellow-100 rounded-lg flex items-center justify-center">
+                      <svg className="w-4 h-4 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+                      </svg>
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-bold text-gray-900">General Facilities</h3>
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
                     {hotel.facilities.general.map((facility, idx) => (
                       <div key={idx} className="flex items-center gap-2 text-gray-700 text-sm sm:text-base">
@@ -289,8 +493,15 @@ export default function HotelDetailPage() {
               )}
 
               {hotel.facilities?.foodLeisure && hotel.facilities.foodLeisure.length > 0 && (
-                <div className="mb-4 sm:mb-6">
-                  <h3 className="text-lg sm:text-xl font-semibold text-gray-800 mb-2 sm:mb-3">Food & Leisure</h3>
+                <div className="mb-4 sm:mb-6 pb-4 sm:pb-6 border-b border-gray-100 last:border-0">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-6 h-6 bg-yellow-100 rounded-lg flex items-center justify-center">
+                      <svg className="w-4 h-4 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-bold text-gray-900">Food & Leisure</h3>
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
                     {hotel.facilities.foodLeisure.map((facility, idx) => (
                       <div key={idx} className="flex items-center gap-2 text-gray-700 text-sm sm:text-base">
@@ -306,7 +517,14 @@ export default function HotelDetailPage() {
 
               {hotel.facilities?.businessFamily && hotel.facilities.businessFamily.length > 0 && (
                 <div>
-                  <h3 className="text-lg sm:text-xl font-semibold text-gray-800 mb-2 sm:mb-3">Business & Family</h3>
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-6 h-6 bg-yellow-100 rounded-lg flex items-center justify-center">
+                      <svg className="w-4 h-4 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+                      </svg>
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-bold text-gray-900">Business & Family</h3>
+                  </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3">
                     {hotel.facilities.businessFamily.map((facility, idx) => (
                       <div key={idx} className="flex items-center gap-2 text-gray-700 text-sm sm:text-base">
@@ -320,266 +538,83 @@ export default function HotelDetailPage() {
                 </div>
               )}
             </div>
-
-            {/* Room Types */}
-            <div className="bg-white rounded-xl sm:rounded-2xl shadow-lg p-4 sm:p-6 md:p-8">
-              <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-6">Available Rooms</h2>
-              <div className="space-y-3 sm:space-y-4">
-                {hotel.roomTypes && hotel.roomTypes.map((room) => (
-                  <div 
-                    key={room.id} 
-                    className="border border-gray-200 rounded-xl p-4 sm:p-6 hover:border-yellow-300 hover:shadow-md transition-all"
-                  >
-                    <div className="flex flex-col gap-4">
-                      <div className="flex-1">
-                        <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">{room.name}</h3>
-                        <div className="flex flex-wrap gap-2 sm:gap-3 text-xs sm:text-sm text-gray-600 mb-3">
-                          <span className="flex items-center gap-1">
-                            <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-                            </svg>
-                            {room.roomSize || 'N/A'} sq ft
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                            </svg>
-                            {room.maxAdults || 0} Adults, {room.maxChildren || 0} Children
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <svg className="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                            </svg>
-                            {room.bedType}
-                          </span>
-                        </div>
-                        {room.amenities && room.amenities.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                            {room.amenities.slice(0, 5).map((amenity, idx) => (
-                              <span key={idx} className="text-xs bg-yellow-50 text-yellow-800 px-2 sm:px-3 py-1 rounded-full font-medium border border-yellow-200">
-                                {amenity}
-                              </span>
-                            ))}
-                            {room.amenities.length > 5 && (
-                              <span className="text-xs text-yellow-600 font-medium">
-                                +{room.amenities.length - 5} more
-                              </span>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-3 border-t border-gray-100">
-                        <div>
-                          <p className="text-2xl sm:text-3xl font-bold text-yellow-600">USD {room.basePrice}</p>
-                          <p className="text-xs sm:text-sm text-gray-500">per night</p>
-                        </div>
-                        <button
-                          onClick={() => handleBookNow(room)}
-                          className="w-full sm:w-auto bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-slate-900 px-4 sm:px-6 py-2.5 sm:py-2 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg text-sm sm:text-base touch-manipulation"
-                        >
-                          Book Now
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Policies */}
-            <div className="bg-white rounded-2xl shadow-lg p-8">
-              <h2 className="text-3xl font-bold text-gray-900 mb-6">Policies & Information</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-800 mb-2 flex items-center gap-2">
-                    <svg className="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    Check-in / Check-out
-                  </h3>
-                  <p className="text-gray-600">Check-in: {hotel.checkInTime || 'Not specified'}</p>
-                  <p className="text-gray-600">Check-out: {hotel.checkOutTime || 'Not specified'}</p>
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-gray-800 mb-2 flex items-center gap-2">
-                    <svg className="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                    Payment Modes
-                  </h3>
-                  <p className="text-gray-600">{hotel.paymentModes && hotel.paymentModes.length > 0 ? hotel.paymentModes.join(', ') : 'Not specified'}</p>
-                </div>
-                <div className="md:col-span-2">
-                  <h3 className="text-lg font-semibold text-gray-800 mb-2 flex items-center gap-2">
-                    <svg className="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    Cancellation Policy
-                  </h3>
-                  <p className="text-gray-600">{hotel.cancellationPolicy || 'Not specified'}</p>
-                </div>
-                <div className="md:col-span-2">
-                  <h3 className="text-lg font-semibold text-gray-800 mb-2 flex items-center gap-2">
-                    <svg className="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
-                    </svg>
-                    Child Policy
-                  </h3>
-                  <p className="text-gray-600">{hotel.childPolicyPricing || 'Not specified'}</p>
-                </div>
-              </div>
-            </div>
           </div>
 
-          {/* Sidebar */}
+          {/* Right Sidebar - Policies & Contact */}
           <div className="lg:col-span-1">
-            <div className="sticky top-24 space-y-6">
-              {/* Booking Widget */}
-              <div className="bg-gradient-to-br from-yellow-50 via-white to-yellow-100 rounded-2xl shadow-lg p-6 border-2 border-yellow-200">
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">Book Your Stay</h3>
-                
-                {/* Check-in Date */}
-                <div className="mb-4">
-                  <label className="block text-sm font-bold text-gray-800 mb-2">Check-in Date</label>
-                  <input
-                    type="date"
-                    value={checkInDate}
-                    onChange={(e) => setCheckInDate(e.target.value)}
-                    min={getTodayDate()}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-900 font-medium"
-                  />
-                  {!checkInDate && (
-                    <p className="text-xs text-gray-600 mt-1">Select your arrival date</p>
-                  )}
-                </div>
-
-                {/* Check-out Date */}
-                <div className="mb-4">
-                  <label className="block text-sm font-bold text-gray-800 mb-2">Check-out Date</label>
-                  <input
-                    type="date"
-                    value={checkOutDate}
-                    onChange={(e) => setCheckOutDate(e.target.value)}
-                    min={checkInDate || getTomorrowDate()}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-900 font-medium"
-                  />
-                  {!checkOutDate && (
-                    <p className="text-xs text-gray-600 mt-1">Select your departure date</p>
-                  )}
-                </div>
-
-                {/* Guests */}
-                <div className="grid grid-cols-2 gap-3 mb-4">
-                  <div>
-                    <label className="block text-sm font-bold text-gray-800 mb-2">Adults</label>
-                    <select
-                      value={adults}
-                      onChange={(e) => setAdults(parseInt(e.target.value))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-900 font-medium"
-                    >
-                      {[1, 2, 3, 4, 5, 6].map(num => (
-                        <option key={num} value={num}>{num}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-bold text-gray-800 mb-2">Children</label>
-                    <select
-                      value={children}
-                      onChange={(e) => setChildren(parseInt(e.target.value))}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-900 font-medium"
-                    >
-                      {[0, 1, 2, 3, 4].map(num => (
-                        <option key={num} value={num}>{num}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {/* Rooms */}
-                <div className="mb-4">
-                  <label className="block text-sm font-bold text-gray-800 mb-2">Number of Rooms</label>
-                  <select
-                    value={rooms}
-                    onChange={(e) => setRooms(parseInt(e.target.value))}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 text-gray-900 font-medium"
-                  >
-                    {[1, 2, 3, 4, 5].map(num => (
-                      <option key={num} value={num}>{num}</option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Price Summary */}
-                {checkInDate && checkOutDate && calculateNights() > 0 && (
-                  <div className="bg-white rounded-xl p-4 mb-4 border border-yellow-200">
-                    <div className="flex justify-between text-sm text-gray-600 mb-2">
-                      <span>{calculateNights()} {calculateNights() === 1 ? 'night' : 'nights'}</span>
-                      <span>{rooms} {rooms === 1 ? 'room' : 'rooms'}</span>
-                    </div>
-                    <div className="flex justify-between text-sm text-gray-600 mb-2">
-                      <span>Guests</span>
-                      <span>{adults} adults, {children} children</span>
-                    </div>
-                  </div>
-                )}
-
-                <p className="text-xs text-gray-500 text-center mb-4">
-                  Select a room below and click "Book Now" to proceed
-                </p>
+            {/* Policies */}
+            <div className="bg-white rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-4 sm:p-6 md:p-8 h-full border border-gray-100">
+              <div className="flex items-center gap-3 mb-5">
+                <div className="w-1 h-8 bg-gradient-to-b from-yellow-400 to-yellow-600 rounded-full"></div>
+                <h2 className="text-2xl sm:text-3xl font-bold text-gray-900">Policies</h2>
               </div>
-
-              {/* Contact Information */}
-              <div className="bg-white rounded-2xl shadow-lg p-6">
-                <h3 className="text-2xl font-bold text-gray-900 mb-4">Contact Information</h3>
-                <div className="space-y-4">
-                  <div>
-                    <p className="text-sm text-gray-500 mb-1">Address</p>
-                    <p className="text-gray-800 font-medium">{hotel.address}</p>
-                    <p className="text-gray-800">{hotel.city}, {hotel.state}</p>
-                    <p className="text-gray-800">{hotel.country}</p>
-                  </div>
-                  {hotel.nearbyLandmarks && (
-                    <div>
-                      <p className="text-sm text-gray-500 mb-1">Nearby Landmarks</p>
-                      <p className="text-gray-800">{hotel.nearbyLandmarks}</p>
+              <div className="space-y-4">
+                {/* Check-in / Check-out */}
+                <div className="bg-gradient-to-br from-yellow-50/50 to-white rounded-xl p-4 border border-yellow-100 hover:border-yellow-200 transition-colors">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg flex items-center justify-center shadow-md">
+                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
                     </div>
-                  )}
-                  <div>
-                    <p className="text-sm text-gray-500 mb-1">Phone</p>
-                    <p className="text-gray-800 font-medium">{hotel.phoneNumbers}</p>
+                    <h4 className="text-base font-bold text-gray-900">Check-in / Check-out</h4>
                   </div>
-                  <div>
-                    <p className="text-sm text-gray-500 mb-1">Email</p>
-                    <p className="text-yellow-600 font-medium">{hotel.email}</p>
-                  </div>
-                  {hotel.website && (
-                    <div>
-                      <p className="text-sm text-gray-500 mb-1">Website</p>
-                      <a href={hotel.website} target="_blank" rel="noopener noreferrer" className="text-yellow-600 hover:underline">
-                        Visit Website →
-                      </a>
+                  <div className="ml-12 space-y-1.5">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-gray-700">Check-in:</span>
+                      <span className="text-sm text-gray-900 font-medium">{hotel.checkInTime || 'Not specified'}</span>
                     </div>
-                  )}
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-semibold text-gray-700">Check-out:</span>
+                      <span className="text-sm text-gray-900 font-medium">{hotel.checkOutTime || 'Not specified'}</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              {/* Booking CTA */}
-              <div className="bg-gradient-to-br from-yellow-500 via-yellow-600 to-yellow-500 rounded-2xl shadow-lg p-6 text-slate-900">
-                <h3 className="text-2xl font-bold mb-3">Ready to Book?</h3>
-                <p className="mb-6 text-slate-800">Contact us for the best rates and availability</p>
-                <a 
-                  href={`mailto:${hotel.email}?subject=Booking Inquiry for ${hotel.name}`}
-                  className="block w-full bg-slate-900 text-yellow-400 text-center px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
-                >
-                  Contact Hotel
-                </a>
-                <a 
-                  href={`tel:${hotel.phoneNumbers}`}
-                  className="block w-full bg-white/90 backdrop-blur-sm text-slate-900 text-center px-6 py-3 rounded-xl font-semibold transition-all duration-300 mt-3 hover:bg-white"
-                >
-                  Call Now
-                </a>
+                {/* Payment Modes */}
+                <div className="bg-gradient-to-br from-yellow-50/50 to-white rounded-xl p-4 border border-yellow-100 hover:border-yellow-200 transition-colors">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg flex items-center justify-center shadow-md">
+                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                      </svg>
+                    </div>
+                    <h4 className="text-base font-bold text-gray-900">Payment Modes</h4>
+                  </div>
+                  <div className="ml-12">
+                    <p className="text-sm text-gray-900 font-medium">{hotel.paymentModes && hotel.paymentModes.length > 0 ? hotel.paymentModes.join(', ') : 'Not specified'}</p>
+                  </div>
+                </div>
+
+                {/* Cancellation Policy */}
+                <div className="bg-gradient-to-br from-yellow-50/50 to-white rounded-xl p-4 border border-yellow-100 hover:border-yellow-200 transition-colors">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg flex items-center justify-center shadow-md">
+                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                    </div>
+                    <h4 className="text-base font-bold text-gray-900">Cancellation Policy</h4>
+                  </div>
+                  <div className="ml-12">
+                    <p className="text-sm text-gray-900 font-medium">{hotel.cancellationPolicy || 'Not specified'}</p>
+                  </div>
+                </div>
+
+                {/* Child Policy */}
+                <div className="bg-gradient-to-br from-yellow-50/50 to-white rounded-xl p-4 border border-yellow-100 hover:border-yellow-200 transition-colors">
+                  <div className="flex items-center gap-2 mb-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-yellow-400 to-yellow-500 rounded-lg flex items-center justify-center shadow-md">
+                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                      </svg>
+                    </div>
+                    <h4 className="text-base font-bold text-gray-900">Child Policy</h4>
+                  </div>
+                  <div className="ml-12">
+                    <p className="text-sm text-gray-900 font-medium">{hotel.childPolicyPricing || 'Not specified'}</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
