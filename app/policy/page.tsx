@@ -214,8 +214,8 @@ export default function Policy() {
               </p>
               <div className="space-y-2 text-gray-600">
                 <p>Email: <a href={`mailto:${config.content.contactUs.email}`} className="text-primary hover:underline">{config.content.contactUs.email}</a></p>
-                <p>Phone: <a href={`tel:${config.content.contactUs.phone}`} className="text-primary hover:underline">{config.content.contactUs.phone}</a></p>
-                <p>Address: {config.content.contactUs.address}</p>
+                {/* <p>Phone: <a href={`tel:${config.content.contactUs.phone}`} className="text-primary hover:underline">{config.content.contactUs.phone}</a></p>
+                <p>Address: {config.content.contactUs.address}</p> */}
               </div>
             </div>
           </section>

@@ -106,9 +106,9 @@ export const defaultConfig: WhiteLabelConfig = {
   
   content: {
     contactUs: {
-      email: 'info@aerobooking.org',
-      phone: '+1 (555) 123-4567',
-      address: '123 Flight Street, Aviation City, AC 12345',
+      email: 'aerobookingonline@aerobooking.in',
+      phone: '',
+      address: '',
       workingHours: 'Monday - Sunday: 24/7 Customer Support',
     },
     aboutUs: {
