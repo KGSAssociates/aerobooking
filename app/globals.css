@@ -43,6 +43,16 @@ body {
   line-height: 1.6;
 }
 
+/* Ensure emoji flags render properly across all devices */
+.emoji-flag {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Android Emoji', 'EmojiSymbols', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 /* Utility classes for AeroBooking theme */
 .text-primary { color: var(--primary); }
 .bg-primary { background-color: var(--primary); }

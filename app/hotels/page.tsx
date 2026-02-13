@@ -417,7 +417,7 @@ function HotelsPageContent() {
                     <div className="relative h-32 overflow-hidden bg-gradient-to-br from-blue-500 via-indigo-600 to-blue-700">
                       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
                       <div className="absolute inset-0 flex flex-col items-center justify-center px-2">
-                        <div className="text-3xl mb-1.5 transform group-hover:scale-110 transition-transform duration-300">{countryFlags[country] || '🌍'}</div>
+                        <div className="emoji-flag text-3xl mb-1.5 transform group-hover:scale-110 transition-transform duration-300" style={{ fontFamily: 'Arial, Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif' }}>{countryFlags[country] || '🌍'}</div>
                         <h3 className="text-sm font-bold text-white tracking-wide text-center">{country}</h3>
                       </div>
                       {hotelCount > 0 && (
