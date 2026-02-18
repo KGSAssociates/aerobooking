@@ -124,6 +124,13 @@ service cloud.firestore {
       allow create, update, delete: if true; // DEVELOPMENT ONLY: Allow unauthenticated writes
       // TODO: Change back to: allow create, update, delete: if isAdmin() || isSuperAdmin();
     }
+    
+    // Hotels - Allow public read access and write for development
+    match /hotels/{hotelId} {
+      allow read: if true; // Allow public read access
+      allow create, update, delete: if true; // DEVELOPMENT ONLY: Allow unauthenticated writes
+      // TODO: Change back to: allow create, update, delete: if isAdmin() || isSuperAdmin();
+    }
 
     // Counters (e.g., PO counters)
     // NOTE: This allows authenticated users to read and update counter documents.

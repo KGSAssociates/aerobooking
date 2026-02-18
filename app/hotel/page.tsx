@@ -143,9 +143,6 @@ export default function HotelsWelcomePage() {
                 <div className="absolute inset-0 bg-gradient-to-br from-slate-800 via-slate-700 to-slate-900 opacity-90 group-hover:opacity-100 transition-opacity"></div>
                 
                 <div className="relative p-6 flex flex-col items-center justify-center min-h-[140px]">
-                  <div className="emoji-flag text-5xl mb-3 transform group-hover:scale-110 transition-transform duration-300" style={{ fontFamily: 'Arial, Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif' }}>
-                    {destination.flag}
-                  </div>
                   <h3 className="text-sm font-bold text-white text-center leading-tight">
                     {destination.name}
                   </h3>
