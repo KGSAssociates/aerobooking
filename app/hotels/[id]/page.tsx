@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { doc, getDoc } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
+import { paymentRequest } from '@/lib/payments/client';
 
 interface RoomType {
   id: string;
@@ -76,30 +77,43 @@ export default function HotelDetailPage() {
   const [guestEmail, setGuestEmail] = useState('');
   const [guestPhone, setGuestPhone] = useState('');
   const [specialRequests, setSpecialRequests] = useState('');
+  const [bookingError, setBookingError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const submissionLock = useRef(false);
+  const modalRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!showBookingModal) return;
+    const previous = document.activeElement as HTMLElement | null;
+    modalRef.current?.focus();
+    return () => previous?.focus();
+  }, [showBookingModal]);
 
   useEffect(() => {
-    if (hotelId) {
-      fetchHotel();
+    let active = true;
+    async function fetchHotel() {
+      try {
+        const hotelDoc = await getDoc(doc(db, 'leisure_hotels', hotelId));
+        if (!active || !hotelDoc.exists()) return;
+        const loadedHotel = { id: hotelDoc.id, ...hotelDoc.data() } as Hotel;
+        setHotel(loadedHotel);
+        const saved = sessionStorage.getItem(`booking-draft:${hotelId}`);
+        if (saved) {
+          try {
+            const draft = JSON.parse(saved);
+            setCheckInDate(draft.checkIn); setCheckOutDate(draft.checkOut);
+            setAdults(draft.adults); setChildren(draft.children); setRooms(draft.rooms);
+            setGuestName(draft.guestName); setGuestEmail(draft.guestEmail); setGuestPhone(draft.guestPhone);
+            setSpecialRequests(draft.specialRequests);
+            setSelectedRoom(loadedHotel.roomTypes.find(room => room.id === draft.roomId) || null);
+            setShowBookingModal(true);
+          } finally { sessionStorage.removeItem(`booking-draft:${hotelId}`); }
+        }
+      } catch { if (active) setBookingError('Unable to load hotel details. Please refresh.'); }
+      finally { if (active) setIsLoading(false); }
     }
+    if (hotelId) void fetchHotel();
+    return () => { active = false; };
   }, [hotelId]);
-
-  const fetchHotel = async () => {
-    try {
-      const hotelDoc = await getDoc(doc(db, 'leisure_hotels', hotelId));
-      if (hotelDoc.exists()) {
-        setHotel({
-          id: hotelDoc.id,
-          ...hotelDoc.data()
-        } as Hotel);
-      } else {
-        console.error('Hotel not found');
-      }
-    } catch (error) {
-      console.error('Error fetching hotel:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
 
   const calculateNights = () => {
     if (!checkInDate || !checkOutDate) return 0;
@@ -122,21 +136,25 @@ export default function HotelDetailPage() {
   };
 
   const handleSubmitBooking = async () => {
-    if (!guestName || !guestEmail || !guestPhone || !checkInDate || !checkOutDate) {
-      alert('Please fill in all required fields');
+    if (submissionLock.current || !selectedRoom) return;
+    setBookingError('');
+    if (!guestName || !guestEmail || !guestPhone || !checkInDate || !checkOutDate || checkOutDate <= checkInDate) {
+      setBookingError('Enter your guest details and select a check-out date after check-in.');
       return;
     }
-
-    // Here you would typically save the booking to Firestore
-    // For now, we'll just show a success message
-    alert(`Booking request submitted successfully!\n\nWe'll contact you at ${guestEmail} to confirm your reservation.`);
-    setShowBookingModal(false);
-    
-    // Reset form
-    setGuestName('');
-    setGuestEmail('');
-    setGuestPhone('');
-    setSpecialRequests('');
+    submissionLock.current = true; setSubmitting(true);
+    const input = { hotelId, roomId: selectedRoom.id, checkIn: checkInDate, checkOut: checkOutDate, adults, children, rooms, guestName, guestEmail, guestPhone, specialRequests };
+    try {
+      await auth.authStateReady();
+      if (!auth.currentUser) {
+        sessionStorage.setItem(`booking-draft:${hotelId}`, JSON.stringify(input));
+        router.push(`/login?returnTo=${encodeURIComponent(`/hotels/${hotelId}`)}`);
+        return;
+      }
+      const result = await paymentRequest<{ id: string }>('/api/bookings', { method: 'POST', body: JSON.stringify(input) });
+      router.push(`/checkout/${result.id}`);
+    } catch (error) { setBookingError(error instanceof Error ? error.message : 'Unable to prepare your booking. Please retry.'); }
+    finally { submissionLock.current = false; setSubmitting(false); }
   };
 
   const getTodayDate = () => {
@@ -166,7 +184,7 @@ export default function HotelDetailPage() {
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-gray-50 flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">Hotel Not Found</h1>
-          <p className="text-gray-600 mb-8">The hotel you're looking for doesn't exist.</p>
+          <p className="text-gray-600 mb-8">The hotel you are looking for does not exist.</p>
           <button
             onClick={() => router.push('/hotels')}
             className="bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-slate-900 px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
@@ -177,12 +195,6 @@ export default function HotelDetailPage() {
       </div>
     );
   }
-
-  const allAmenities = [
-    ...(hotel.facilities?.general || []),
-    ...(hotel.facilities?.foodLeisure || []),
-    ...(hotel.facilities?.businessFamily || [])
-  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-gray-50">
@@ -624,12 +636,22 @@ export default function HotelDetailPage() {
       {/* Booking Modal */}
       {showBookingModal && selectedRoom && (
         <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+          <div ref={modalRef} role="dialog" aria-modal="true" aria-labelledby="booking-modal-title" tabIndex={-1}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape' && !submitting) setShowBookingModal(false);
+              if (event.key !== 'Tab') return;
+              const nodes = modalRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), input, textarea, a[href]');
+              if (!nodes?.length) return;
+              const first = nodes[0], last = nodes[nodes.length - 1];
+              if (event.shiftKey && (document.activeElement === first || document.activeElement === modalRef.current)) { event.preventDefault(); last.focus(); }
+              else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+            }} className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="sticky top-0 bg-gradient-to-r from-yellow-500 via-yellow-600 to-yellow-500 text-slate-900 p-6 rounded-t-2xl">
               <div className="flex justify-between items-center">
-                <h2 className="text-2xl font-bold">Complete Your Booking</h2>
+                <h2 id="booking-modal-title" className="text-2xl font-bold">Complete Your Booking</h2>
                 <button
                   onClick={() => setShowBookingModal(false)}
+                  aria-label="Close booking details" disabled={submitting}
                   className="text-slate-900 hover:bg-white/30 rounded-full p-2 transition-colors"
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -680,7 +702,7 @@ export default function HotelDetailPage() {
                   
                   <div className="border-t border-blue-300 pt-3 mt-3">
                     <div className="flex justify-between items-center">
-                      <span className="text-lg font-bold text-gray-900">Total Price:</span>
+                      <span className="text-lg font-bold text-gray-900">Room subtotal:</span>
                       <span className="text-2xl font-bold text-blue-600">USD {calculateTotalPrice()}</span>
                     </div>
                     <p className="text-xs text-gray-500 text-right mt-1">
@@ -695,12 +717,12 @@ export default function HotelDetailPage() {
                 <h3 className="text-lg font-bold text-gray-900">Guest Details</h3>
                 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="guestName" className="block text-sm font-semibold text-gray-700 mb-2">
                     Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
-                    value={guestName}
+                    id="guestName" value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
                     placeholder="John Doe"
                     className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 placeholder-gray-600"
@@ -709,12 +731,12 @@ export default function HotelDetailPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="guestEmail" className="block text-sm font-semibold text-gray-700 mb-2">
                     Email <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="email"
-                    value={guestEmail}
+                    id="guestEmail" value={guestEmail}
                     onChange={(e) => setGuestEmail(e.target.value)}
                     placeholder="john@example.com"
                     className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 placeholder-gray-600"
@@ -723,12 +745,12 @@ export default function HotelDetailPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="guestPhone" className="block text-sm font-semibold text-gray-700 mb-2">
                     Phone Number <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="tel"
-                    value={guestPhone}
+                    id="guestPhone" value={guestPhone}
                     onChange={(e) => setGuestPhone(e.target.value)}
                     placeholder="+1 234 567 8900"
                     className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 placeholder-gray-600"
@@ -737,11 +759,11 @@ export default function HotelDetailPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label htmlFor="specialRequests" className="block text-sm font-semibold text-gray-700 mb-2">
                     Special Requests (Optional)
                   </label>
                   <textarea
-                    value={specialRequests}
+                    id="specialRequests" value={specialRequests}
                     onChange={(e) => setSpecialRequests(e.target.value)}
                     placeholder="Any special requests or requirements..."
                     rows={3}
@@ -762,10 +784,11 @@ export default function HotelDetailPage() {
                   <li>• Check-in time: {hotel.checkInTime}</li>
                   <li>• Check-out time: {hotel.checkOutTime}</li>
                   <li>• Cancellation Policy: {hotel.cancellationPolicy}</li>
-                  <li>• Payment: We'll contact you to arrange payment</li>
+                  <li>• Payment: Review the verified total on our secure checkout</li>
                 </ul>
               </div>
 
+              {bookingError && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 text-red-800">{bookingError}</p>}
               {/* Action Buttons */}
               <div className="flex gap-4">
                 <button
@@ -776,14 +799,15 @@ export default function HotelDetailPage() {
                 </button>
                 <button
                   onClick={handleSubmitBooking}
+                  disabled={submitting}
                   className="flex-1 bg-gradient-to-r from-yellow-400 to-yellow-500 hover:from-yellow-500 hover:to-yellow-600 text-slate-900 px-6 py-3 rounded-xl font-semibold transition-all duration-300 transform hover:scale-105 shadow-lg"
                 >
-                  Confirm Booking
+                  {submitting ? 'Preparing checkout…' : 'Continue to Payment'}
                 </button>
               </div>
 
               <p className="text-xs text-gray-500 text-center mt-4">
-                By clicking "Confirm Booking", you agree to our terms and conditions
+                Your booking is confirmed only after secure payment verification.
               </p>
             </div>
           </div>

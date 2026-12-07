@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { getConfig } from '@/lib/config';
 import Link from 'next/link';
+import { auth } from '@/lib/firebase';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, setPersistence, browserLocalPersistence, browserSessionPersistence } from 'firebase/auth';
 
 const config = getConfig();
 
@@ -12,13 +14,24 @@ export default function Login() {
   const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [loginMode, setLoginMode] = useState<'b2c' | 'b2b'>('b2c');
-  const [companyName, setCompanyName] = useState('');
+  const [isNewAccount, setIsNewAccount] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle login logic here
-    console.log('Login attempt:', { email, password, rememberMe, mode: loginMode, companyName });
-    alert(`${loginMode.toUpperCase()} Login functionality will be implemented with your authentication system.`);
+    if (submitting) return;
+    setSubmitting(true); setError('');
+    try {
+      await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+      if (isNewAccount) await createUserWithEmailAndPassword(auth, email, password);
+      else await signInWithEmailAndPassword(auth, email, password);
+      const requested = new URLSearchParams(window.location.search).get('returnTo');
+      const destination = requested && /^\/(hotels|checkout)\/[a-zA-Z0-9_-]+$/.test(requested) ? requested : '/hotels';
+      window.location.assign(destination);
+    } catch {
+      setError(isNewAccount ? 'Unable to create your account. Use a valid email and a password of at least 6 characters, or sign in to your existing account.' : 'Unable to sign in. Check your email and password and try again.');
+    } finally { setSubmitting(false); }
   };
 
   return (
@@ -101,6 +114,11 @@ export default function Login() {
 
           {/* Login Form */}
           <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
+            {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-red-800">{error}</p>}
+            <button type="button" onClick={() => setIsNewAccount(!isNewAccount)} className="text-sm text-yellow-700 underline">
+              {isNewAccount ? 'Already have an account? Sign in' : 'New to AeroBooking? Create an account'}
+            </button>
+            {isNewAccount && <p className="text-sm text-gray-600">Enter your email and a password to create your booking account.</p>}
             <div className="space-y-4">
               {/* Email Field */}
               <div>
@@ -130,7 +148,7 @@ export default function Login() {
                     id="password"
                     name="password"
                     type={showPassword ? 'text' : 'password'}
-                    autoComplete="current-password"
+                    autoComplete={isNewAccount ? "new-password" : "current-password"}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
@@ -183,10 +201,10 @@ export default function Login() {
             {/* Sign In Button */}
             <div>
               <button
-                type="submit"
+                type="submit" disabled={submitting}
                 className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors duration-200"
               >
-                Sign in
+                {submitting ? 'Please wait…' : isNewAccount ? 'Create account' : 'Sign in'}
               </button>
             </div>
 
@@ -220,10 +238,8 @@ export default function Login() {
             {/* Sign Up Link */}
             <div className="text-center">
               <span className="text-sm text-gray-600">
-                Don't have an account?{' '}
-                <Link href="/signup" className="font-medium text-primary hover:text-primary/80">
-                  {loginMode === 'b2b' ? 'Register as agent' : 'Sign up here'}
-                </Link>
+                Need an account?{' '}
+                <button type="button" onClick={() => setIsNewAccount(true)} className="font-medium text-primary hover:text-primary/80">Create a booking account</button>
               </span>
             </div>
           </form>

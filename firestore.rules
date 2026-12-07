@@ -3,30 +3,21 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     
-    // Helper function to check if user is admin in either portal (avoiding circular dependency)
+    // Privileges are trusted Firebase custom claims, never user-editable profile fields.
     function isAdmin() {
-      return request.auth != null && (
-        (exists(/databases/$(database)/documents/retail_users/$(request.auth.uid)) && 
-         get(/databases/$(database)/documents/retail_users/$(request.auth.uid)).data.role in ['admin', 'superadmin']) ||
-        (exists(/databases/$(database)/documents/leisure_users/$(request.auth.uid)) && 
-         get(/databases/$(database)/documents/leisure_users/$(request.auth.uid)).data.role in ['admin', 'superadmin']) ||
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
-         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin', 'superadmin'])
-      );
+      return request.auth != null && request.auth.token.get('role', '') in ['admin', 'superadmin'];
     }
-    
-    // Helper function to check if user is superadmin
     function isSuperAdmin() {
-      return request.auth != null && (
-        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
-         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'superadmin') ||
-        (exists(/databases/$(database)/documents/leisure_users/$(request.auth.uid)) && 
-         get(/databases/$(database)/documents/leisure_users/$(request.auth.uid)).data.role == 'superadmin') ||
-        (exists(/databases/$(database)/documents/retail_users/$(request.auth.uid)) && 
-         get(/databases/$(database)/documents/retail_users/$(request.auth.uid)).data.role == 'superadmin')
-      );
+      return request.auth != null && request.auth.token.get('role', '') == 'superadmin';
     }
-    
+
+    // Payment data is written exclusively through authenticated server routes / signed webhooks.
+    match /stripe_bookings/{id} { allow read, write: if false; }
+    match /stripe_payments/{id} { allow read, write: if false; }
+    match /stripe_events/{id} { allow read, write: if false; }
+    match /stripe_inventory/{id} { allow read, write: if false; }
+    match /stripe_rate_limits/{id} { allow read, write: if false; }
+
     // Retail users collection
     match /retail_users/{userId} {
       allow read: if request.auth != null;
@@ -121,15 +112,13 @@ service cloud.firestore {
     // Leisure Hotels - Allow public read access for homepage
     match /leisure_hotels/{hotelId} {
       allow read: if true; // Allow public read access
-      allow create, update, delete: if true; // DEVELOPMENT ONLY: Allow unauthenticated writes
-      // TODO: Change back to: allow create, update, delete: if isAdmin() || isSuperAdmin();
+      allow create, update, delete: if isAdmin();
     }
     
     // Hotels - Allow public read access and write for development
     match /hotels/{hotelId} {
       allow read: if true; // Allow public read access
-      allow create, update, delete: if true; // DEVELOPMENT ONLY: Allow unauthenticated writes
-      // TODO: Change back to: allow create, update, delete: if isAdmin() || isSuperAdmin();
+      allow create, update, delete: if isAdmin();
     }
 
     // Counters (e.g., PO counters)

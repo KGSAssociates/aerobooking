@@ -164,3 +164,20 @@ body {
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
+
+/* Scoped checkout styling follows the navy/gold theme without affecting other pages. */
+.payment-page { background: #f8f9fa; color: #1a1a2e; }
+.payment-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 16px; }
+.payment-primary { background: #d4af37; color: #1a1a2e; border-radius: 12px; padding: 16px 20px; font-weight: 600; min-height: 52px; }
+.payment-primary:hover:not(:disabled) { background: #c6a12d; }
+.payment-primary:disabled { opacity: .55; cursor: not-allowed; }
+.payment-page :focus-visible { outline: 2px solid #b38b20; outline-offset: 4px; }
+.payment-details > div { display: flex; justify-content: space-between; gap: 20px; }
+.payment-details dt { opacity: .75; }
+.payment-details dd { text-align: right; }
+.payment-divider { border-top: 1px solid #e5e7eb; }
+@media (prefers-color-scheme: dark) {
+  .payment-page { background: #101018; color: #ededed; }
+  .payment-card { background: #171722; border-color: #353542; }
+  .payment-divider { border-color: #353542; }
+}

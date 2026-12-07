@@ -221,11 +221,9 @@ To integrate with a flight search API, modify:
 - Add API routes in `/app/api/` directory
 
 ### Payment Integration
-For payment processing, consider integrating:
-- Stripe
-- PayPal
-- Square
-- Razorpay
+Stripe Payment Element is integrated into hotel booking with server-verified prices, Firebase-authenticated ownership, transactional Firestore inventory/payment records, and signed webhooks. Live payments are disabled by default.
+
+See [Stripe setup, migration, deployment and sandbox testing](docs/stripe.md). Start with `.env.example`; configure Firebase Admin, Stripe sandbox keys, staff custom claims, reviewed hotel prices/fees, and the webhook destination before enabling hotel checkout.
 
 ### Email Service
 Configure SMTP settings or integrate with:

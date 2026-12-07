@@ -180,3 +180,5 @@ $RECYCLE.BIN/
 *.msm
 *.msp
 *.lnk
+# Temporary payment test compilation
+.payment-test-build/
