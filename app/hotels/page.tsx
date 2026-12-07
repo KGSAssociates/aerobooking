@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState, Suspense } from 'react';
+import { useEffect, useState, useMemo, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { collection, getDocs, query, where } from 'firebase/firestore';
+import { collection, getDocsFromServer, query, where } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 
 interface RoomType {
@@ -60,17 +60,18 @@ function HotelsPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const [hotels, setHotels] = useState<Hotel[]>([]);
-  const [filteredHotels, setFilteredHotels] = useState<Hotel[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [loadError, setLoadError] = useState('');
+  const [loadAttempt, setLoadAttempt] = useState(0);
+  const [searchTerm, setSearchTerm] = useState(searchParams.get('location') || '');
   const [selectedCity, setSelectedCity] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState(searchParams.get('country') || '');
   const [selectedStarRating, setSelectedStarRating] = useState('');
-  const [priceRange, setPriceRange] = useState({ min: 0, max: 1000 });
+  const [priceRange, setPriceRange] = useState({ min: 0, max: null as number | null });
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState('name');
   const [showFilters, setShowFilters] = useState(false);
-  const [viewMode, setViewMode] = useState<'countries' | 'hotels'>('countries');
+  const [viewMode, setViewMode] = useState<'countries' | 'hotels'>(searchParams.get('country') || searchParams.get('location') ? 'hotels' : 'countries');
   const [expandedAmenities, setExpandedAmenities] = useState<Set<string>>(new Set());
   const [expandedRoomTypes, setExpandedRoomTypes] = useState<Set<string>>(new Set());
   
@@ -116,55 +117,32 @@ function HotelsPageContent() {
     'Italy': '🇮🇹'
   };
 
-  // Read URL parameters and set initial state
   useEffect(() => {
-    const country = searchParams.get('country');
-    const location = searchParams.get('location');
-    
-    if (country) {
-      setSelectedCountry(country);
-      setViewMode('hotels');
-    }
-    
-    if (location) {
-      setSearchTerm(location);
-      setViewMode('hotels');
-    }
-  }, [searchParams]);
+    let active = true;
+    const hotelsQuery = query(
+      collection(db, 'leisure_hotels'),
+      // KGS uses status for publication; verified is only an optional badge.
+      where('status', '==', 'Active')
+    );
+    // An unavailable server must not look like a successful empty-cache result.
+    void getDocsFromServer(hotelsQuery).then(snapshot => {
+      if (!active) return;
+      setHotels(snapshot.docs.map(document => ({ ...document.data(), id: document.id } as Hotel)));
+    }).catch(() => {
+      if (active) setLoadError('We could not load the hotels. Check your connection and try again.');
+    }).finally(() => {
+      if (active) setIsLoading(false);
+    });
+    return () => { active = false; };
+  }, [loadAttempt]);
 
-  useEffect(() => {
-    fetchHotels();
-  }, []);
-  
-  useEffect(() => {
-    applyFilters();
-  }, [hotels, searchTerm, selectedCity, selectedCountry, selectedStarRating, priceRange, selectedAmenities, sortBy]);
-
-  const fetchHotels = async () => {
-    try {
-      const hotelsQuery = query(
-        collection(db, 'leisure_hotels'),
-        where('status', '==', 'Active'),
-        where('verified', '==', true)
-      );
-      const snapshot = await getDocs(hotelsQuery);
-      const hotelsData: Hotel[] = [];
-      snapshot.forEach((doc) => {
-        const data = doc.data();
-        hotelsData.push({
-          id: doc.id,
-          ...data
-        } as Hotel);
-      });
-      setHotels(hotelsData);
-    } catch (error) {
-      console.error('Error fetching hotels:', error);
-    } finally {
-      setIsLoading(false);
-    }
+  const retryHotels = () => {
+    setLoadError('');
+    setIsLoading(true);
+    setLoadAttempt(attempt => attempt + 1);
   };
 
-  const applyFilters = () => {
+  const filteredHotels = useMemo(() => {
     let filtered = [...hotels];
 
     // Search filter
@@ -192,8 +170,9 @@ function HotelsPageContent() {
       filtered = filtered.filter(hotel => hotel.starRating.toString() === selectedStarRating);
     }
 
-    // Price range filter
+    // No implicit budget: only filter prices when the customer chooses a maximum.
     filtered = filtered.filter(hotel => {
+      if (priceRange.max === null) return true;
       if (!hotel.roomTypes || hotel.roomTypes.length === 0) return true;
       const minPrice = Math.min(...hotel.roomTypes.map(rt => rt.basePrice));
       return minPrice >= priceRange.min && minPrice <= priceRange.max;
@@ -233,8 +212,8 @@ function HotelsPageContent() {
       }
     });
 
-    setFilteredHotels(filtered);
-  };
+    return filtered;
+  }, [hotels, searchTerm, selectedCity, selectedCountry, selectedStarRating, priceRange, selectedAmenities, sortBy]);
 
   const getUniqueValues = (field: keyof Hotel) => {
     return [...new Set(hotels.map(hotel => hotel[field as keyof Hotel] as string).filter(Boolean))];
@@ -265,7 +244,7 @@ function HotelsPageContent() {
       setSelectedCountry('');
     }
     setSelectedStarRating('');
-    setPriceRange({ min: 0, max: 1000 });
+    setPriceRange({ min: 0, max: null });
     setSelectedAmenities([]);
     setSortBy('name');
   };
@@ -402,9 +381,9 @@ function HotelsPageContent() {
                 <div className="absolute inset-0 animate-ping rounded-full h-16 w-16 border-2 border-blue-400 opacity-20"></div>
               </div>
             </div>
-          ) : (
+          ) : loadError ? null : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-9 gap-3 sm:gap-4">
-              {availableCountries.map((country) => {
+              {[...new Set([...availableCountries, ...hotels.map(hotel => hotel.country).filter(Boolean)])].map((country) => {
                 const hotelCount = getHotelCountByCountry(country);
                 return (
                   <div
@@ -435,6 +414,14 @@ function HotelsPageContent() {
           )}
         </main>
       )}
+
+      {loadError && <div role="alert" className="mx-auto max-w-7xl px-4 sm:px-6 py-8">
+        <div className="rounded-xl border border-yellow-200 bg-yellow-50 p-6 text-gray-900">
+          <h2 className="text-lg font-semibold">Hotels could not be loaded</h2>
+          <p className="mt-2">{loadError}</p>
+          <button onClick={retryHotels} className="mt-4 rounded-xl bg-primary px-5 py-3 font-semibold text-white">Try again</button>
+        </div>
+      </div>}
 
       {/* Filters Section */}
       {viewMode === 'hotels' && (
@@ -540,19 +527,19 @@ function HotelsPageContent() {
               {/* Price Range */}
               <div>
                 <label className="block text-sm font-semibold text-gray-700 mb-2">
-                  Max Price: ${priceRange.max}
+                  Max Price: {priceRange.max === null ? 'Any price' : `$${priceRange.max}`}
                 </label>
                 <input
                   type="range"
                   min="0"
                   max="1000"
-                  value={priceRange.max}
-                  onChange={(e) => setPriceRange({ ...priceRange, max: parseInt(e.target.value) })}
+                  value={priceRange.max ?? 1000}
+                  onChange={(e) => { const value = Number(e.target.value); setPriceRange({ ...priceRange, max: value === 1000 ? null : value }); }}
                   className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
                 />
                 <div className="flex justify-between text-xs text-gray-500 mt-1">
                   <span>$0</span>
-                  <span>$1000+</span>
+                  <span>Any price</span>
                 </div>
               </div>
             </div>
@@ -590,7 +577,7 @@ function HotelsPageContent() {
       )}
 
       {/* Hotels Section */}
-      {viewMode === 'hotels' && (
+      {viewMode === 'hotels' && !loadError && (
         <main className="mx-auto max-w-7xl px-4 sm:px-6 pt-3 sm:pt-4 pb-4">
         <div className="mb-8 text-center">
           {/* <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
@@ -776,6 +763,11 @@ function HotelsPageContent() {
   );
 }
 
+function HotelsRoute() {
+  const searchParams = useSearchParams();
+  return <HotelsPageContent key={searchParams.toString()} />;
+}
+
 export default function HotelsPage() {
   return (
     <Suspense fallback={
@@ -786,7 +778,7 @@ export default function HotelsPage() {
         </div>
       </div>
     }>
-      <HotelsPageContent />
+      <HotelsRoute />
     </Suspense>
   );
 }
