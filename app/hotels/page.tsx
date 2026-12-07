@@ -94,7 +94,8 @@ function HotelsPageContent() {
     'Tanzania',
     'Germany',
     'France',
-    'Italy'
+    'Italy',
+    'Switzerland'
   ];
 
   const countryFlags: { [key: string]: string } = {
@@ -114,7 +115,8 @@ function HotelsPageContent() {
     'Tanzania': '🇹🇿',
     'Germany': '🇩🇪',
     'France': '🇫🇷',
-    'Italy': '🇮🇹'
+    'Italy': '🇮🇹',
+    'Switzerland': '🇨🇭'
   };
 
   useEffect(() => {

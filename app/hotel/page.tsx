@@ -25,7 +25,8 @@ export default function HotelsWelcomePage() {
     { name: 'Tanzania', flag: '🇹🇿' },
     { name: 'Germany', flag: '🇩🇪' },
     { name: 'France', flag: '🇫🇷' },
-    { name: 'Italy', flag: '🇮🇹' }
+    { name: 'Italy', flag: '🇮🇹' },
+    { name: 'Switzerland', flag: '🇨🇭' }
   ];
 
   const handleCountryClick = (country: string) => {
@@ -105,7 +106,7 @@ export default function HotelsWelcomePage() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
                   {[
                     { icon: '🏨', number: '75+', label: 'Luxury Properties' },
-                    { icon: '🌍', number: '17', label: 'Global Destinations' },
+                    { icon: '🌍', number: '18', label: 'Global Destinations' },
                     { icon: '⭐', number: '24/7', label: 'Concierge Service' }
                   ].map((stat, index) => (
                     <div key={index} className="bg-gradient-to-br from-slate-50 to-gray-100 border border-gray-200 rounded-xl p-6 text-center hover:shadow-lg transition-all duration-300">
